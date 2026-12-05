@@ -1,31 +1,50 @@
+import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+import 'package:nayax_login_app/data/exceptions/auth_exception.dart';
 import 'package:nayax_login_app/data/models/user_model.dart';
 import 'package:nayax_login_app/data/services/auth_service.dart';
 
 class AuthServiceImpl implements AuthService {
+  final String baseUrl;
+  final http.Client client;
+
+  AuthServiceImpl({
+    this.baseUrl = 'https://dummyjson.com',
+    required this.client,
+  });
+
   @override
   Future<User> login({
     required String username,
     required String password,
   }) async {
-    var url = Uri.https('https://dummyjson.com/', 'user/login');
     http.Response? response;
+
     try {
-      response = await http.post(
-        url,
-        body: {'username': username, 'password': password},
+      response = await client.post(
+        Uri.parse('$baseUrl/user/login'),
+        body: jsonEncode({'username': username, 'password': password}),
+        headers: {'Content-Type': 'application/json'},
       );
-    } on Exception catch (e) {
-      throw Exception('Failed to login: $e');
+    } on Exception {
+      throw AuthException('Sem conexão com a internet. Tente novamente.');
     }
-    if (response.statusCode != 200) {
-      throw Exception('Failed to login: ${response.body}');
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      return User.fromJson(data);
     }
-    return User.fromJson(response.body as Map<String, dynamic>);
+
+    if (response.statusCode == 400 || response.statusCode == 401) {
+      throw AuthException('Usuário ou senha inválido(s).');
+    }
+
+    throw AuthException('Erro no servidor. Tente mais tarde.');
   }
 
   @override
-  Future<User> logout({required String token}) {
-    throw UnimplementedError();
+  Future<void> logout({required String token}) {
+    return Future.delayed(const Duration(seconds: 1));
   }
 }
