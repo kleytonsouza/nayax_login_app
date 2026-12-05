@@ -1,12 +1,12 @@
-# Nome do Projeto
-
+# nayax_login_app
 Aplicação Flutter desenvolvida com duas principais funcionalidades: realizar login e consumir uma API para autenticação.
 
 ## Decisões Técnicas
 
 ### Arquitetura
 Estrutura enxuta seguindo o padrão [MVVM](https://docs.flutter.dev/app-architecture/guide) (separando Views, ChangeNotifier como ViewModel e uma camada de Service para a API).
-
+* **`ui/`**: Organizada por funcionalidade (`login` e `home`), contendo as Views e suas respectivas ViewModels (`ChangeNotifier`).
+* **`data/`**: Totalmente desacoplada da interface por meio de abstrações
 
 ### Consumo de API (`http` vs `dio`)
 Foram avaliadas as principais maneiras de acessar uma API utilizando Flutter, elencando os packages **[dio](https://pub.dev/packages/dio)** e **[http](https://pub.dev/packages/http)**.

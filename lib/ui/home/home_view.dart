@@ -13,16 +13,17 @@ class HomeView extends StatelessWidget {
           end: Alignment.bottomRight,
         ),
       ),
-      child: Column(
-        children: [
-          const Text('Hello World'),
-          ElevatedButton(
-            onPressed: () {
-              // Handle button press
-            },
-            child: const Text('Sair', style: TextStyle(color: Colors.red)),
-          ),
-        ],
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('Bem-vindo ao App de Login Nayax!', style: TextStyle(fontSize: 24, color: Colors.white)),
+            ElevatedButton(
+              onPressed: () {},
+              child: const Text('Sair', style: TextStyle(color: Colors.red)),
+            ),
+          ],
+        ),
       ),
     );
   }
