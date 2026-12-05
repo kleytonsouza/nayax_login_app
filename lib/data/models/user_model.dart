@@ -1,5 +1,13 @@
 
-enum  Gender { male, female, other }
+enum  Gender { male("male"), female("female"), other("other");
+
+  final String value;
+
+  const Gender(this.value);
+
+  @override
+  String toString() => value;
+}
 
 
 class User{

@@ -47,7 +47,7 @@ class MyApp extends StatelessWidget {
       ),
       routes: {
         '/login': (context) => Scaffold(body: LoginView()),
-        '/home': (context) => Scaffold(body: HomeView()),
+        '/home': (context) => HomeView(),
       },
     );
   }
