@@ -4,9 +4,9 @@ Aplicação Flutter desenvolvida com duas principais funcionalidades: realizar l
 ## Decisões Técnicas
 
 ### Arquitetura
-Estrutura enxuta seguindo o padrão [MVVM](https://docs.flutter.dev/app-architecture/guide) (separando Views, ChangeNotifier como ViewModel e uma camada de Service para a API).
+Estrutura enxuta seguindo o padrão [MVVM](https://docs.flutter.dev/app-architecture/guide) (separando Views, ChangeNotifier como ViewModel e uma camada de Service para acesso externo).
 * **`ui/`**: Organizada por funcionalidade (`login` e `home`), contendo as Views e suas respectivas ViewModels (`ChangeNotifier`).
-* **`data/`**: Totalmente desacoplada da interface por meio de abstrações
+* **`data/`**: Totalmente desacoplada da interface por meio de abstrações.
 
 ### Consumo de API (`http` vs `dio`)
 Foram avaliadas as principais maneiras de acessar uma API utilizando Flutter, elencando os packages **[dio](https://pub.dev/packages/dio)** e **[http](https://pub.dev/packages/http)**.
@@ -45,6 +45,6 @@ Optei pelo [Navigator](https://docs.flutter.dev/cookbook/navigation/navigation-b
 
 ## Além do escopo inicial
 
-* **Persistência de sessão e login com biometria:** Melhoria planejada para armazenar o token de sessão de forma segura (`flutter_secure_storage`), utilizando a biometria nativa para destravar o acesso local e validar a sessão na API em segundo plano (feature que já implementei em produção no app *Positivo Casa Inteligente*).
-* **Testes automatizados:** Implementação de testes com CI integrado (experiência aplicada recentemente na última matéria da pós-graduação que estou cursando).
+* **Persistência de sessão e login com biometria:** Melhoria planejada para armazenar o token de sessão de forma segura (`flutter_secure_storage`), utilizando a biometria nativa para destravar o acesso local e validar a sessão na API em segundo plano.
+* **Testes automatizados:** Implementação de testes com CI integrado, executando os testes unitários em todo o PR.
 
