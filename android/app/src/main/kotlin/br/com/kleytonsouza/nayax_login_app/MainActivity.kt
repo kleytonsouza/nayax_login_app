@@ -1,0 +1,5 @@
+package br.com.kleytonsouza.nayax_login_app
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()
