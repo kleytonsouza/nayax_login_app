@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:nayax_login_app/ui/home/home_view.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,11 +11,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Login App Nayax',
       theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const Text('Hello World'),
+      home: HomeView(),
     );
   }
 }
