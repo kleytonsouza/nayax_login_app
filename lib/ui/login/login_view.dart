@@ -27,15 +27,15 @@ class _LoginViewState extends State<LoginView> {
 
     final viewModel = context.read<LoginViewModel>();
 
-    final success = await viewModel.login(
+    final user = await viewModel.login(
       username: _userController.text,
       password: _passwordController.text,
     );
 
     if (!mounted) return;
 
-    if (success) {
-      Navigator.of(context).pushReplacementNamed('/home');
+    if (user != null) {
+      Navigator.of(context).pushReplacementNamed('/home', arguments: user);
     } else if (viewModel.errorMessage != null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -59,7 +59,14 @@ class _LoginViewState extends State<LoginView> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text('Login', style: TextStyle(fontSize: 32)),
+                Padding(
+                  padding: const EdgeInsets.only(left: 24.0),
+                  child: Row(
+                    children: [
+                      const Text('Login', style: TextStyle(fontSize: 32)),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: 16),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 300),
@@ -90,6 +97,11 @@ class _LoginViewState extends State<LoginView> {
                       return null;
                     },
                     obscureText: true,
+                    onFieldSubmitted: (_) {
+                      if (!context.read<LoginViewModel>().isLoading) {
+                        _login();
+                      }
+                    },
                     decoration: const InputDecoration(
                       labelText: 'Senha',
                       border: OutlineInputBorder(),
@@ -104,13 +116,26 @@ class _LoginViewState extends State<LoginView> {
                     height: 48,
                     child: ElevatedButton(
                       onPressed: viewModel.isLoading ? null : _login,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.green.shade400,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 48,
+                          vertical: 8,
+                        ),
+                      ),
                       child: viewModel.isLoading
                           ? const SizedBox(
                               height: 20,
                               width: 20,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : const Text('Entrar'),
+                          : const Text(
+                              'Entrar',
+                              style: TextStyle(
+                                fontSize: 22,
+                                color: Colors.white,
+                              ),
+                            ),
                     ),
                   ),
                 ),

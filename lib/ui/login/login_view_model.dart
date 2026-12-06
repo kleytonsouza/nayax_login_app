@@ -10,9 +10,7 @@ class LoginViewModel extends ChangeNotifier {
 
   bool isLoading = false;
   String? errorMessage;
-  User? user;
-
-  Future<bool> login({
+  Future<User?> login({
     required String username,
     required String password,
   }) async {
@@ -21,37 +19,17 @@ class LoginViewModel extends ChangeNotifier {
     notifyListeners();
 
     try {
-      user = await _authRepository.login(
+      return await _authRepository.login(
         username: username,
         password: password,
       );
-      return true;
     } on AuthException catch (e) {
       errorMessage = e.message;
-      return false;
+      return null;
     } catch (_) {
       errorMessage = 'Não foi possível realizar o login. Tente novamente.';
-      return false;
+      return null;
     } finally {
-      isLoading = false;
-      notifyListeners();
-    }
-  }
-
-  void logout() async {
-    if (user == null) return;
-
-    isLoading = true;
-    errorMessage = null;
-    notifyListeners();
-
-    try {
-      await _authRepository.logout(accessToken: user!.accessToken);
-      user = null;
-      isLoading = false;
-      notifyListeners();
-    } on AuthException catch (e) {
-      errorMessage = e.message;
       isLoading = false;
       notifyListeners();
     }

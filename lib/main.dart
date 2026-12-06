@@ -1,13 +1,13 @@
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:nayax_login_app/config/api_config.dart';
+import 'package:nayax_login_app/data/models/user_model.dart';
 import 'package:nayax_login_app/data/repositories/auth_repository.dart';
 import 'package:nayax_login_app/data/repositories/product_repository.dart';
 import 'package:nayax_login_app/data/services/auth_service.dart';
-import 'package:nayax_login_app/data/services/auth_service_impl.dart';
 import 'package:nayax_login_app/data/services/product_service.dart';
-import 'package:nayax_login_app/data/services/product_service_impl.dart';
 import 'package:nayax_login_app/ui/home/home_view.dart';
+import 'package:nayax_login_app/ui/home/home_view_model.dart';
 import 'package:nayax_login_app/ui/login/login_view.dart';
 import 'package:nayax_login_app/ui/login/login_view_model.dart';
 import 'package:nayax_login_app/ui/products/products_view_model.dart';
@@ -36,7 +36,7 @@ void main() {
         Provider<AuthRepository>(
           create: (context) => AuthRepositoryImpl(context.read<AuthService>()),
         ),
-        
+
         Provider<ProductRepository>(
           create: (context) =>
               ProductRepositoryImpl(context.read<ProductService>()),
@@ -45,7 +45,7 @@ void main() {
         ChangeNotifierProvider<ProductsViewModel>(
           create: (context) =>
               ProductsViewModel(context.read<ProductRepository>())
-                ..loadProducts(),
+                ..loadInitialData(),
         ),
 
         ChangeNotifierProvider<LoginViewModel>(
@@ -70,7 +70,19 @@ class MyApp extends StatelessWidget {
       ),
       routes: {
         '/login': (context) => const LoginView(),
-        '/home': (context) => const HomeView(),
+        '/home': (context) {
+          final user = ModalRoute.of(context)?.settings.arguments as User?;
+          if (user == null) {
+            return const LoginView();
+          }
+          return ChangeNotifierProvider<HomeViewModel>(
+            create: (context) => HomeViewModel(
+              authRepository: context.read<AuthRepository>(),
+              user: user,
+            ),
+            child: const HomeView(),
+          );
+        },
       },
     );
   }

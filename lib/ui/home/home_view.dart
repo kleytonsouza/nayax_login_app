@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nayax_login_app/ui/login/login_view.dart';
-import 'package:nayax_login_app/ui/login/login_view_model.dart';
+import 'package:nayax_login_app/ui/home/home_view_model.dart';
 import 'package:provider/provider.dart';
 import 'package:nayax_login_app/ui/products/products_view.dart';
 
@@ -9,11 +8,9 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.read<LoginViewModel>().user;
-    if (user == null) return const LoginView();
-    final username = user.username.isEmpty
-        ? 'Usuário'
-        : '${user.username[0].toUpperCase()}${user.username.substring(1).toLowerCase()}';
+    final viewModel = context.watch<HomeViewModel>();
+    final user = viewModel.user;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home'),
@@ -71,22 +68,52 @@ class HomeView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              'Olá, $username, bem-vindo(a)!',
+              'Olá, ${viewModel.displayName}, bem-vindo(a)!',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
           const Expanded(child: ProductsView()),
-          Padding(
-            padding: const EdgeInsets.all(16),
+          Container(
+            color: const Color.fromARGB(255, 52, 59, 65),
+            width: double.infinity,
+            padding: const EdgeInsets.only(bottom: 24, top: 8, left: 64, right: 64),
             child: ElevatedButton(
-              onPressed: () {
-                context.read<LoginViewModel>().logout();
-
-                Navigator.of(context)
-                    .pushNamedAndRemoveUntil('/login', (route) => false);
-              },
-              child: const Text('Sair'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 48,
+                  vertical: 8,
+                ),
+              ),
+              onPressed: viewModel.isLoggingOut
+                  ? null
+                  : () async {
+                      final success = await viewModel.logout();
+                      if (!context.mounted) return;
+                      if (success) {
+                        Navigator.of(
+                          context,
+                        ).pushNamedAndRemoveUntil('/login', (route) => false);
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              viewModel.errorMessage ??
+                                  'Não foi possível sair.',
+                            ),
+                          ),
+                        );
+                      }
+                    },
+              child: const Text(
+                'Sair',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
             ),
           ),
         ],

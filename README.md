@@ -24,7 +24,7 @@ Estrutura enxuta seguindo o padrão [MVVM](https://docs.flutter.dev/app-architec
 
 Foram avaliados os packages **[dio](https://pub.dev/packages/dio)** e **[http](https://pub.dev/packages/http)**.
 
-Optou-se pelo package **`http`**, mantido oficialmente pela equipe do Dart, por ser mais leve e simples e atender à demanda sem adicionar complexidade desnecessária.
+Optou-se pelo package **`http`**, mantido pela equipe do Dart, por sua simplicidade e por atender às requisições necessárias ao projeto sem adicionar funcionalidades que não eram necessárias.
 
 ### Gerenciador de estado e injeção de dependência
 
@@ -65,3 +65,5 @@ Para executar os testes automatizados:
 ```bash
 flutter test
 ```
+
+Os testes atuais usam repositórios simulados para verificar a validação e o fluxo de login, o drawer, a saída e o tratamento de erro inesperado no login. Eles não fazem chamadas à API real.
