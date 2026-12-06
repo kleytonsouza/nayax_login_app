@@ -46,7 +46,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       routes: {
-        '/login': (context) => Scaffold(body: LoginView()),
+        '/login': (context) => const LoginView(),
         '/home': (context) => HomeView(),
       },
     );

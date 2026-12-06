@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:nayax_login_app/data/models/user_model.dart';
+import 'package:nayax_login_app/ui/login/login_view.dart';
 import 'package:nayax_login_app/ui/login/login_view_model.dart';
 import 'package:provider/provider.dart';
 
@@ -8,7 +8,11 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    User user = context.read<LoginViewModel>().user!;
+    final user = context.read<LoginViewModel>().user;
+    if (user == null) return const LoginView();
+    final username = user.username.isEmpty
+        ? 'Usuário'
+        : '${user.username[0].toUpperCase()}${user.username.substring(1).toLowerCase()}';
     return Scaffold(
       appBar: AppBar(
         title: const Text('Home'),
@@ -32,9 +36,11 @@ class HomeView extends StatelessWidget {
                     children: [
                       Icon(Icons.info),
                       SizedBox(width: 8),
-                      const Text(
-                        'Informações:',
-                        style: TextStyle(fontWeight: FontWeight.bold),
+                      const Flexible(
+                        child: Text(
+                          'Informações:',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ),
                     ],
                   ),
@@ -68,50 +74,47 @@ class HomeView extends StatelessWidget {
           ),
         ),
         child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'Olá, ${user.username[0].toUpperCase()}${context.read<LoginViewModel>().user?.username.substring(1).toLowerCase() ?? 'Usuário'},',
-                      style: const TextStyle(fontSize: 24, color: Colors.white),
-                    ),
-                    Text(
-                      ' bem-vindo(a)!',
-                      style: TextStyle(fontSize: 24, color: Colors.white),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Image.network(
-                  context.read<LoginViewModel>().user?.imageUrl ??
-                      'https://via.placeholder.com/150',
-                ),
-              ),
-              SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: () {
-                  context.read<LoginViewModel>().logout();
-
-                  // 2. Volta para o login e apaga todo o histórico de navegação anterior
-                  Navigator.of(context)
-                      .pushNamedAndRemoveUntil('/login', (route) => false);
-                },
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: const Text(
-                    'Sair',
-                    style: TextStyle(color: Colors.red, fontSize: 20),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    'Olá, $username, bem-vindo(a)!',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 24, color: Colors.white),
                   ),
                 ),
-              ),
-            ],
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                    child: user.imageUrl == null
+                        ? const Icon(Icons.account_circle, size: 150)
+                        : Image.network(
+                            user.imageUrl!,
+                            errorBuilder: (context, error, stackTrace) =>
+                                const Icon(Icons.account_circle, size: 150),
+                          ),
+                ),
+                SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () {
+                    context.read<LoginViewModel>().logout();
+
+                    // 2. Volta para o login e apaga todo o histórico de navegação anterior
+                    Navigator.of(context)
+                        .pushNamedAndRemoveUntil('/login', (route) => false);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: const Text(
+                      'Sair',
+                      style: TextStyle(color: Colors.red, fontSize: 20),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

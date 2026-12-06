@@ -1,50 +1,67 @@
 # nayax_login_app
-Aplicação Flutter desenvolvida com duas principais funcionalidades: realizar login e consumir uma API para autenticação.
+
+Aplicação Flutter desenvolvida para autenticação e consulta de produtos utilizando a API [DummyJSON](https://dummyjson.com/).
+
+## Funcionalidades
+
+- Login com validação dos campos de usuário e senha.
+- Menu lateral com informações do usuário retornadas no login.
+- Listagem de produtos com imagem, título e preço, ordenada por título.
+- Paginação ao rolar a lista e filtro por categoria.
+- Tela de detalhes com imagem, título e preço do produto.
+- Saída simulada, sem chamada a um endpoint de logout.
 
 ## Decisões Técnicas
 
 ### Arquitetura
-Estrutura enxuta seguindo o padrão [MVVM](https://docs.flutter.dev/app-architecture/guide) (separando Views, ChangeNotifier como ViewModel e uma camada de Service para acesso externo).
-* **`ui/`**: Organizada por funcionalidade (`login` e `home`), contendo as Views e suas respectivas ViewModels (`ChangeNotifier`).
-* **`data/`**: Totalmente desacoplada da interface por meio de abstrações.
+
+Estrutura enxuta seguindo o padrão [MVVM](https://docs.flutter.dev/app-architecture/guide), separando Views, ViewModels e uma camada de dados para acesso externo.
+
+* **`ui/`**: organizada por funcionalidade, com as telas e o gerenciamento de seu estado.
+* **`data/`**: contém modelos, repositórios e serviços. As abstrações permitem separar o acesso aos dados da interface e facilitar os testes.
 
 ### Consumo de API (`http` vs `dio`)
-Foram avaliadas as principais maneiras de acessar uma API utilizando Flutter, elencando os packages **[dio](https://pub.dev/packages/dio)** e **[http](https://pub.dev/packages/http)**.
 
-Optou-se pelo package **`http`** por ser mais simples e atender à demanda sem adicionar complexidade desnecessária.\
- A implementação foi baseada [neste artigo da Codecademy](https://www.codecademy.com/article/rest-api-in-flutter).
+Foram avaliados os packages **[dio](https://pub.dev/packages/dio)** e **[http](https://pub.dev/packages/http)**.
+
+Optou-se pelo package **`http`**, mantido oficialmente pela equipe do Dart, por ser mais leve e simples e atender à demanda sem adicionar complexidade desnecessária.
 
 ### Gerenciador de estado e injeção de dependência
-Como já usei o MobX e o BLoC, e o Provider é mais recomendado para apps simples ou médios (além de resolver tanto o estado quanto a injeção de dependências com pouco código), ele foi o escolhido.
+
+O **[Provider](https://pub.dev/packages/provider)** foi escolhido por disponibilizar as dependências e, junto com `ChangeNotifier`, gerenciar o estado das telas com pouco código, atendendo ao escopo do projeto.
 
 ### Gerenciador de Rotas
-Optei pelo [Navigator](https://docs.flutter.dev/cookbook/navigation/navigation-basics) nativo do Flutter por ser um fluxo simples (login e tela principal), evitando adicionar pacotes externos desnecessários como o [go_router](https://pub.dev/packages/go_router) para uma navegação direta.
+
+Optei pelo [Navigator](https://docs.flutter.dev/cookbook/navigation/navigation-basics) nativo do Flutter por atender ao fluxo do aplicativo sem adicionar pacotes externos como o [go_router](https://pub.dev/packages/go_router).
 
 ## Como executar o código
 
 1. **Baixe o código:**
    ```bash
    git clone https://github.com/kleytonsouza/nayax_login_app
+   cd nayax_login_app
    ```
 
-2. **Ambiente Flutter:**
-   Instale o Flutter (aqui foi usada a versão `3.50.2`, onde os minors `.1` e `.2` são patches de correções).
+2. **Ambiente Flutter:** instale e configure o Flutter e as ferramentas Android. Foi utilizada a versão `3.50.2` do Flutter, com Dart `3.14.2`. Execute `flutter doctor` para verificar o ambiente.
 
-3. **Instale os plugins/dependências:**
+3. **Instale as dependências:**
    ```bash
    flutter pub get
    ```
 
-4. **Escolha o emulador ou dispositivo físico.**
+4. **Escolha um emulador ou dispositivo físico.**
 
 5. **Execute o app:**
    ```bash
    flutter run
    ```
-   *(Obs.: Se você não selecionou o device antes, ao rodar o comando `flutter run`, será solicitado que selecione um dispositivo Android).*
 
-## Além do escopo inicial
+Para o login, use `emilys` como usuário e `emilyspass` como senha. É necessário acesso à internet para consultar a API.
 
-* **Persistência de sessão e login com biometria:** Melhoria planejada para armazenar o token de sessão de forma segura (`flutter_secure_storage`), utilizando a biometria nativa para destravar o acesso local e validar a sessão na API em segundo plano.
-* **Testes automatizados:** Implementação de testes com CI integrado, executando os testes unitários em todo o PR.
+## Testes
 
+Para executar os testes automatizados:
+
+```bash
+flutter test
+```

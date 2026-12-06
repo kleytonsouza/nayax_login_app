@@ -25,14 +25,16 @@ class LoginViewModel extends ChangeNotifier {
         username: username,
         password: password,
       );
-      isLoading = false;
-      notifyListeners();
       return true;
     } on AuthException catch (e) {
       errorMessage = e.message;
+      return false;
+    } catch (_) {
+      errorMessage = 'Não foi possível realizar o login. Tente novamente.';
+      return false;
+    } finally {
       isLoading = false;
       notifyListeners();
-      return false;
     }
   }
 
