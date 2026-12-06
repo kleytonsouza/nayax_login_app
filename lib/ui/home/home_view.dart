@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nayax_login_app/ui/login/login_view.dart';
 import 'package:nayax_login_app/ui/login/login_view_model.dart';
 import 'package:provider/provider.dart';
+import 'package:nayax_login_app/ui/products/products_view.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -65,58 +66,30 @@ class HomeView extends StatelessWidget {
           ],
         ),
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFF00FF00), Color(0xFF0000FF)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: Center(
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Text(
-                    'Olá, $username, bem-vindo(a)!',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 24, color: Colors.white),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                    child: user.imageUrl == null
-                        ? const Icon(Icons.account_circle, size: 150)
-                        : Image.network(
-                            user.imageUrl!,
-                            errorBuilder: (context, error, stackTrace) =>
-                                const Icon(Icons.account_circle, size: 150),
-                          ),
-                ),
-                SizedBox(height: 16),
-                ElevatedButton(
-                  onPressed: () {
-                    context.read<LoginViewModel>().logout();
-
-                    // 2. Volta para o login e apaga todo o histórico de navegação anterior
-                    Navigator.of(context)
-                        .pushNamedAndRemoveUntil('/login', (route) => false);
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: const Text(
-                      'Sair',
-                      style: TextStyle(color: Colors.red, fontSize: 20),
-                    ),
-                  ),
-                ),
-              ],
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              'Olá, $username, bem-vindo(a)!',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
-        ),
+          const Expanded(child: ProductsView()),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: ElevatedButton(
+              onPressed: () {
+                context.read<LoginViewModel>().logout();
+
+                Navigator.of(context)
+                    .pushNamedAndRemoveUntil('/login', (route) => false);
+              },
+              child: const Text('Sair'),
+            ),
+          ),
+        ],
       ),
     );
   }
