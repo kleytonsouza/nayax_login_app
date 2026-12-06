@@ -10,7 +10,7 @@ class AuthServiceImpl implements AuthService {
   final http.Client client;
 
   AuthServiceImpl({
-    this.baseUrl = 'https://dummyjson.com',
+    required this.baseUrl,
     required this.client,
   });
 
